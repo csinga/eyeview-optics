@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EyeView | Light and focus</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1424;color:#f4f6ff;font:16px/1.55 system-ui}
+main{width:min(1080px,92%);margin:auto;padding:36px 0}header,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #34435a;padding-bottom:18px}small{font-size:12px;text-transform:uppercase;letter-spacing:.15em;color:#86dfcc}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.12;letter-spacing:-.04em;margin:34px 0 8px}
+p{color:#c1ccdb;max-width:72ch}video{width:100%;border:1px solid #34435a;border-radius:12px;display:block}
+nav{justify-content:flex-start;margin-top:20px}button{font:inherit;border:1px solid #4e6178;background:#121f33;color:#e5edf9;padding:8px 14px;border-radius:7px;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:#091727;background:#86dfcc}
+section{margin:44px 0;padding:clamp(12px,3vw,32px);background:#122038;border-radius:16px}h2{margin:0;font-size:30px}svg{width:100%;display:block}input{accent-color:#ffbd80;width:100%}
+label{flex:1 0 200px}output{color:#ffce96}#status{color:#86dfcc;font-size:18px;font-weight:600;margin-top:20px}
+</style>
+</head>
+<body><main>
+<header><strong>EyeView</strong><small>Ocular anatomy / Cedric Singa</small></header>
+<h1>How light comes into focus</h1>
+<p>Explore the eye in a 48-second silent tour. Choose a chapter, then try focusing the two rays in the optical model below.</p>
+<video id="tour" src="EyeView-Anatomy-Tour.mp4" controls playsinline preload="metadata" aria-label="Eye anatomy tour with written explanations"></video>
+<nav aria-label="Tour chapters">
+<button data-time="0" data-caption="A cutaway reveals the structures that work together in vision." aria-pressed="true">Overview</button>
+<button data-time="6" data-caption="Follow light as it reaches the cornea and passes through the pupil.">Cornea and pupil</button>
+<button data-time="12" data-caption="The lens changes its shape to help focus light.">Lens</button>
+<button data-time="18" data-caption="The cross section shows the layers of the eye wall.">Layers</button>
+<button data-time="24" data-caption="Photoreceptors begin the conversion of light into electrical signals.">Retina</button>
+<button data-time="30" data-caption="Signals leave the retina through the optic nerve.">Optic nerve</button>
+<button data-time="36" data-caption="Follow the path from incoming light to outgoing signals.">Review</button>
+</nav>
+<p id="caption">A cutaway reveals the structures that work together in vision.</p>
+<section><small>Interactive experiment</small><h2>Move the focal point</h2>
+<p>The screen stays 18 units from the lens. Adjust the focal length until both rays meet on the screen. Dashed lines show where light would converge beyond the screen.</p>
+<svg viewBox="0 0 735 296" role="img" aria-label="Parallel rays refracting through a thin lens toward a fixed screen">
+<path d="M20 155H713" stroke="#8496af" stroke-dasharray="5 7"/>
+<path d="M244 35 Q188 155 244 275 Q300 155 244 35Z" fill="#386981" stroke="#8eebef" stroke-width="2"/>
+<path d="M604 58V250" stroke="#87dac9" stroke-width="5"/>
+<g fill="#cee1ea" font-size="18" text-anchor="middle"><text x="99" y="45">Parallel rays</text><text x="244" y="24">Lens</text><text x="604" y="39">Screen</text></g>
+<g stroke="#ffbe78" stroke-width="3" fill="none"><path id="rays"/><path id="extension" stroke-dasharray="5 5"/></g>
+<circle id="point" cy="155" r="6" fill="#fff7e1"/></svg>
+<div class="controls"><label for="focus">Focal length · <output id="value">16</output>
+<input id="focus" type="range" min="13" max="22" step=".1" value="16"></label>
+<button id="reset">Align focus</button></div>
+<div id="status" aria-live="polite"></div></section>
+<p>The drawing is an ideal thin lens in arbitrary units. It illustrates ray geometry and does not measure eyesight.</p>
+</main><script src="optics.js"></script></body></html>
